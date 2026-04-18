@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Hàng</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #a7c5ff 0%, #ffffff 100%);
+      background-image: url('images/z7189862553310_2e69e6081b560b412f4c73c36148cf0c.jpg');
+      background-blend-mode: overlay;
+      background-attachment: fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    .container {
+      max-width: 720px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      padding: 32px 36px;
+      text-align: center;
+    }
+    h2 {
+      color: #c62828;
+      margin-bottom: 24px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      text-align: left;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    input.invalid {
+      border-color: #e53935;
+    }
+    .error {
+      color: #e53935;
+      font-size: 13px;
+      margin-top: -12px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    button {
+      background: linear-gradient(135deg, #c62828 0%, #d32f2f 60%, #d4af37 100%);
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #d4af37 0%, #d32f2f 60%, #c62828 100%);
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .row .full { grid-column: 1 / -1; }
+    .hint { font-size: 12px; color: #666; text-align: left; margin-top: -10px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Nhập địa chỉ nhận hàng</h2>
+    <form id="orderForm">
+      <label for="name">Họ và tên:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="phone">Số điện thoại:</label>
+      <input type="tel" id="phone" name="phone" required pattern="^0\\d{9}$" inputmode="numeric" maxlength="10" placeholder="Ví dụ: 0912345678">
+      <div id="phoneError" class="error" style="display:none">Số điện thoại phải bắt đầu bằng 0 và đủ 10 số.</div>
+
+      <div class="row">
+        <div class="full">
+          <label for="houseNumber">Số nhà:</label>
+          <input type="text" id="houseNumber" name="houseNumber" required placeholder="Ví dụ: 123/4A">
+          <div id="houseError" class="error" style="display:none">Vui lòng nhập số nhà hợp lệ.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="district">Quận/Huyện:</label>
+          <input list="districtList" type="text" id="district" name="district" required placeholder="Chọn hoặc nhập Quận/Huyện">
+          <datalist id="districtList"></datalist>
+          <div id="districtError" class="error" style="display:none">Vui lòng chọn quận/huyện hợp lệ.</div>
+        </div>
+        <div>
+          <label for="province">Tỉnh/Thành phố:</label>
+          <input list="provinceList" id="province" name="province" required placeholder="Chọn hoặc nhập tỉnh/thành">
+          <datalist id="provinceList">
+            <option value="Hà Nội"></option>
+            <option value="Hồ Chí Minh"></option>
+            <option value="Đà Nẵng"></option>
+            <option value="Hải Phòng"></option>
+            <option value="Cần Thơ"></option>
+            <option value="An Giang"></option>
+            <option value="Bà Rịa - Vũng Tàu"></option>
+            <option value="Bắc Giang"></option>
+            <option value="Bắc Kạn"></option>
+            <option value="Bạc Liêu"></option>
+            <option value="Bắc Ninh"></option>
+            <option value="Bến Tre"></option>
+            <option value="Bình Định"></option>
+            <option value="Bình Dương"></option>
+            <option value="Bình Phước"></option>
+            <option value="Bình Thuận"></option>
+            <option value="Cà Mau"></option>
+            <option value="Cao Bằng"></option>
+            <option value="Đắk Lắk"></option>
+            <option value="Đắk Nông"></option>
+            <option value="Điện Biên"></option>
+            <option value="Đồng Nai"></option>
+            <option value="Đồng Tháp"></option>
+            <option value="Gia Lai"></option>
+            <option value="Hà Giang"></option>
+            <option value="Hà Nam"></option>
+            <option value="Hà Tĩnh"></option>
+            <option value="Hải Dương"></option>
+            <option value="Hậu Giang"></option>
+            <option value="Hòa Bình"></option>
+            <option value="Hưng Yên"></option>
+            <option value="Khánh Hòa"></option>
+            <option value="Kiên Giang"></option>
+            <option value="Kon Tum"></option>
+            <option value="Lai Châu"></option>
+            <option value="Lâm Đồng"></option>
+            <option value="Lạng Sơn"></option>
+            <option value="Lào Cai"></option>
+            <option value="Long An"></option>
+            <option value="Nam Định"></option>
+            <option value="Nghệ An"></option>
+            <option value="Ninh Bình"></option>
+            <option value="Ninh Thuận"></option>
+            <option value="Phú Thọ"></option>
+            <option value="Phú Yên"></option>
+            <option value="Quảng Bình"></option>
+            <option value="Quảng Nam"></option>
+            <option value="Quảng Ngãi"></option>
+            <option value="Quảng Ninh"></option>
+            <option value="Quảng Trị"></option>
+            <option value="Sóc Trăng"></option>
+            <option value="Sơn La"></option>
+            <option value="Tây Ninh"></option>
+            <option value="Thái Bình"></option>
+            <option value="Thái Nguyên"></option>
+            <option value="Thanh Hóa"></option>
+            <option value="Thừa Thiên Huế"></option>
+            <option value="Tiền Giang"></option>
+            <option value="Trà Vinh"></option>
+            <option value="Tuyên Quang"></option>
+            <option value="Vĩnh Long"></option>
+            <option value="Vĩnh Phúc"></option>
+            <option value="Yên Bái"></option>
+          </datalist>
+          <div id="provinceError" class="error" style="display:none">Vui lòng chọn tỉnh/thành hợp lệ.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="full">
+          <label for="commune">Xã/Phường:</label>
+          <input list="communeList" type="text" id="commune" name="commune" required placeholder="Chọn hoặc nhập Xã/Phường">
+          <datalist id="communeList"></datalist>
+          <div id="communeError" class="error" style="display:none">Vui lòng chọn xã/phường hợp lệ.</div>
+        </div>
+      </div>
+      <div class="hint">Gợi ý: Nhập đầy đủ Số nhà, Quận/Huyện, Xã/Phường, Tỉnh/Thành phố để giao hàng chính xác.</div>
+
+      <button type="button" id="openMap" style="margin-bottom:12px">Mở Google Maps</button>
+
+      <button type="submit">Đặt hàng</button>
+  </div>
+  <script>
+    (function() {
+      const form = document.getElementById('orderForm');
+      const ADMIN_EMAIL = 'admin@gmail.com'; // Cập nhật email quản trị tại đây
+      const phoneInput = document.getElementById('phone');
+      const phoneError = document.getElementById('phoneError');
+      const phoneRegex = /^0\d{9}$/;
+
+      const houseNumber = document.getElementById('houseNumber');
+      const houseError = document.getElementById('houseError');
+      const commune = document.getElementById('commune');
+      const communeError = document.getElementById('communeError');
+      const district = document.getElementById('district');
+      const districtError = document.getElementById('districtError');
+      const province = document.getElementById('province');
+      const provinceError = document.getElementById('provinceError');
+      const provinceList = Array.from(document.querySelectorAll('#provinceList option')).map(o => o.value.trim());
+      const openMapBtn = document.getElementById('openMap');
+      const communeListEl = document.getElementById('communeList');
+      const districtListEl = document.getElementById('districtList');
+      let currentDistricts = [];
+      let currentCommunes = [];
+
+      // Dữ liệu Quận/Huyện theo Tỉnh/Thành (mẫu, có thể mở rộng)
+      const districtsByProvince = {
+        // Thành phố trực thuộc TW
+        'Hồ Chí Minh': [
+          'Quận 1','Quận 3','Quận 4','Quận 5','Quận 6','Quận 7','Quận 8','Quận 10','Quận 11','Quận 12','Quận Bình Thạnh','Quận Gò Vấp','Quận Phú Nhuận','Quận Tân Bình','Quận Tân Phú','Quận Bình Tân','Thành phố Thủ Đức','Huyện Bình Chánh','Huyện Hóc Môn','Huyện Nhà Bè','Huyện Cần Giờ','Huyện Củ Chi'
+        ],
+        'Hà Nội': [
+          'Quận Ba Đình','Quận Đống Đa','Quận Hoàn Kiếm','Quận Hai Bà Trưng','Quận Long Biên','Quận Hoàng Mai','Quận Cầu Giấy','Quận Thanh Xuân','Quận Tây Hồ','Quận Bắc Từ Liêm','Quận Nam Từ Liêm','Quận Hà Đông','Thị xã Sơn Tây','Huyện Sóc Sơn','Huyện Đông Anh','Huyện Gia Lâm','Huyện Thanh Trì','Huyện Thường Tín','Huyện Phú Xuyên','Huyện Chương Mỹ','Huyện Quốc Oai','Huyện Hoài Đức','Huyện Đan Phượng','Huyện Mê Linh','Huyện Ba Vì','Huyện Phúc Thọ','Huyện Ứng Hòa','Huyện Mỹ Đức'
+        ],
+        'Đà Nẵng': [
+          'Quận Hải Châu','Quận Thanh Khê','Quận Sơn Trà','Quận Ngũ Hành Sơn','Quận Liên Chiểu','Quận Cẩm Lệ','Huyện Hòa Vang'
+        ],
+        'Hải Phòng': [
+          'Quận Hồng Bàng','Quận Ngô Quyền','Quận Lê Chân','Quận Hải An','Quận Kiến An','Quận Đồ Sơn','Quận Dương Kinh','Huyện An Dương','Huyện An Lão','Huyện Kiến Thụy','Huyện Thủy Nguyên','Huyện Tiên Lãng','Huyện Vĩnh Bảo','Huyện Cát Hải','Huyện Bạch Long Vĩ'
+        ],
+        'Cần Thơ': [
+          'Quận Ninh Kiều','Quận Bình Thủy','Quận Cái Răng','Quận Ô Môn','Quận Thốt Nốt','Huyện Phong Điền','Huyện Cờ Đỏ','Huyện Vĩnh Thạnh'
+        ],
+
+        // Một số tỉnh phổ biến
+        'Đồng Nai': [
+          'Thành phố Biên Hòa','Thành phố Long Khánh','Huyện Trảng Bom','Huyện Long Thành','Huyện Nhơn Trạch','Huyện Vĩnh Cửu','Huyện Tân Phú','Huyện Định Quán','Huyện Thống Nhất','Huyện Xuân Lộc','Huyện Cẩm Mỹ'
+        ],
+        'Bình Dương': [
+          'Thành phố Thủ Dầu Một','Thành phố Thuận An','Thành phố Dĩ An','Thị xã Bến Cát','Thị xã Tân Uyên','Huyện Bàu Bàng','Huyện Bắc Tân Uyên','Huyện Phú Giáo','Huyện Dầu Tiếng'
+        ],
+        'Bà Rịa - Vũng Tàu': [
+          'Thành phố Vũng Tàu','Thành phố Bà Rịa','Thị xã Phú Mỹ','Huyện Long Điền','Huyện Đất Đỏ','Huyện Xuyên Mộc','Huyện Châu Đức','Huyện Côn Đảo'
+        ],
+        'Khánh Hòa': [
+          'Thành phố Nha Trang','Thành phố Cam Ranh','Thị xã Ninh Hòa','Huyện Diên Khánh','Huyện Cam Lâm','Huyện Khánh Sơn','Huyện Khánh Vĩnh','Huyện Trường Sa'
+        ],
+        'Quảng Ninh': [
+          'Thành phố Hạ Long','Thành phố Cẩm Phả','Thành phố Uông Bí','Thành phố Móng Cái','Thị xã Quảng Yên','Thị xã Đông Triều','Huyện Vân Đồn','Huyện Tiên Yên','Huyện Hải Hà','Huyện Đầm Hà','Huyện Ba Chẽ','Huyện Bình Liêu','Huyện Cô Tô'
+        ],
+        'Thừa Thiên Huế': [
+          'Thành phố Huế','Thị xã Hương Thủy','Thị xã Hương Trà','Huyện Phú Vang','Huyện Phú Lộc','Huyện Quảng Điền','Huyện Phong Điền','Huyện A Lưới','Huyện Nam Đông'
+        ],
+        'Nghệ An': [
+          'Thành phố Vinh','Thị xã Cửa Lò','Thị xã Thái Hòa','Thị xã Hoàng Mai','Huyện Nghi Lộc','Huyện Hưng Nguyên','Huyện Diễn Châu','Huyện Quỳnh Lưu','Huyện Yên Thành','Huyện Đô Lương','Huyện Thanh Chương','Huyện Nam Đàn','Huyện Anh Sơn','Huyện Con Cuông','Huyện Tân Kỳ','Huyện Quỳ Hợp','Huyện Quỳ Châu','Huyện Kỳ Sơn','Huyện Tương Dương'
+        ],
+        'Thanh Hóa': [
+          'Thành phố Thanh Hóa','Thành phố Sầm Sơn','Thị xã Bỉm Sơn','Huyện Hoằng Hóa','Huyện Hậu Lộc','Huyện Quảng Xương','Huyện Tĩnh Gia','Huyện Nông Cống','Huyện Triệu Sơn','Huyện Thiệu Hóa','Huyện Đông Sơn','Huyện Nga Sơn','Huyện Hà Trung','Huyện Thạch Thành','Huyện Cẩm Thủy','Huyện Ngọc Lặc','Huyện Thường Xuân','Huyện Quan Hóa','Huyện Quan Sơn','Huyện Bá Thước','Huyện Lang Chánh','Huyện Như Xuân','Huyện Như Thanh','Huyện Mường Lát'
+        ],
+        'Quảng Nam': [
+          'Thành phố Tam Kỳ','Thành phố Hội An','Thị xã Điện Bàn','Huyện Thăng Bình','Huyện Duy Xuyên','Huyện Quế Sơn','Huyện Núi Thành','Huyện Phú Ninh','Huyện Tiên Phước','Huyện Hiệp Đức','Huyện Nông Sơn','Huyện Đông Giang','Huyện Tây Giang','Huyện Nam Giang','Huyện Phước Sơn','Huyện Bắc Trà My','Huyện Nam Trà My'
+        ],
+        'Quảng Ngãi': [
+          'Thành phố Quảng Ngãi','Thị xã Đức Phổ','Huyện Tư Nghĩa','Huyện Sơn Tịnh','Huyện Mộ Đức','Huyện Nghĩa Hành','Huyện Ba Tơ','Huyện Minh Long','Huyện Trà Bồng','Huyện Tây Trà','Huyện Sơn Hà','Huyện Sơn Tây','Huyện Lý Sơn'
+        ],
+        'Đồng Tháp': [
+          'Thành phố Cao Lãnh','Thành phố Sa Đéc','Thị xã Hồng Ngự','Huyện Tháp Mười','Huyện Tam Nông','Huyện Thanh Bình','Huyện Cao Lãnh','Huyện Lai Vung','Huyện Lấp Vò','Huyện Châu Thành'
+        ],
+        'Long An': [
+          'Thành phố Tân An','Thị xã Kiến Tường','Huyện Bến Lức','Huyện Đức Hòa','Huyện Đức Huệ','Huyện Cần Đước','Huyện Cần Giuộc','Huyện Tân Trụ','Huyện Châu Thành','Huyện Thủ Thừa','Huyện Tân Thạnh','Huyện Thạnh Hóa','Huyện Mộc Hóa','Huyện Vĩnh Hưng'
+        ],
+        'Đồng Nai': [
+          'Thành phố Biên Hòa','Thành phố Long Khánh','Huyện Trảng Bom','Huyện Long Thành','Huyện Nhơn Trạch','Huyện Vĩnh Cửu','Huyện Tân Phú','Huyện Định Quán','Huyện Thống Nhất','Huyện Xuân Lộc','Huyện Cẩm Mỹ'
+        ],
+        'Bình Phước': [
+          'Thành phố Đồng Xoài','Thị xã Phước Long','Thị xã Bình Long','Huyện Chơn Thành','Huyện Hớn Quản','Huyện Lộc Ninh','Huyện Bù Đăng','Huyện Bù Đốp','Huyện Bù Gia Mập','Huyện Phú Riềng'
+        ],
+        'Bình Định': [
+          'Thành phố Quy Nhơn','Thị xã An Nhơn','Thị xã Hoài Nhơn','Huyện Tuy Phước','Huyện Phù Cát','Huyện Phù Mỹ','Huyện Tây Sơn','Huyện Vĩnh Thạnh','Huyện Hoài Ân','Huyện An Lão'
+        ],
+        'An Giang': [
+          'Thành phố Long Xuyên','Thành phố Châu Đốc','Thị xã Tân Châu','Huyện An Phú','Huyện Châu Phú','Huyện Châu Thành','Huyện Phú Tân','Huyện Tịnh Biên','Huyện Tri Tôn','Huyện Thoại Sơn'
+        ],
+        'Kiên Giang': [
+          'Thành phố Rạch Giá','Thành phố Phú Quốc','Thị xã Kiên Lương','Huyện Hòn Đất','Huyện Tân Hiệp','Huyện Châu Thành','Huyện Giồng Riềng','Huyện Gò Quao','Huyện An Biên','Huyện An Minh','Huyện Vĩnh Thuận','Huyện U Minh Thượng'
+        ],
+        'Lâm Đồng': [
+          'Thành phố Đà Lạt','Thành phố Bảo Lộc','Huyện Đức Trọng','Huyện Di Linh','Huyện Lâm Hà','Huyện Đơn Dương','Huyện Đạ Huoai','Huyện Đạ Tẻh','Huyện Cát Tiên','Huyện Bảo Lâm'
+        ],
+        'Thái Nguyên': [
+          'Thành phố Thái Nguyên','Thành phố Sông Công','Thị xã Phổ Yên','Huyện Phú Bình','Huyện Phú Lương','Huyện Đại Từ','Huyện Định Hóa','Huyện Võ Nhai','Huyện Đồng Hỷ'
+        ]
+      };
+
+      // Dữ liệu Xã/Phường theo Quận/Huyện (mẫu)
+      const communesByDistrict = {
+        // TP.HCM
+        'Quận 1': ['Phường Bến Nghé','Phường Bến Thành','Phường Nguyễn Thái Bình','Phường Phạm Ngũ Lão','Phường Cầu Ông Lãnh','Phường Cầu Kho','Phường Tân Định','Phường Đa Kao'],
+        'Quận 3': ['Phường 1','Phường 2','Phường 3','Phường 4','Phường 5','Phường 9','Phường 10','Phường 11','Phường 12','Phường 13','Phường 14'],
+        'Quận 5': ['Phường 1','Phường 2','Phường 3','Phường 4','Phường 5','Phường 6','Phường 7','Phường 8','Phường 9','Phường 10','Phường 11','Phường 12','Phường 13','Phường 14'],
+        'Quận 7': ['Phường Tân Phú','Phường Tân Quy','Phường Tân Kiểng','Phường Tân Phong','Phường Phú Mỹ','Phường Phú Thuận','Phường Bình Thuận','Phường Tân Thuận Đông','Phường Tân Thuận Tây'],
+        'Quận 10': ['Phường 1','Phường 2','Phường 3','Phường 4','Phường 5','Phường 6','Phường 7','Phường 8','Phường 9','Phường 10','Phường 11','Phường 12','Phường 13','Phường 14','Phường 15'],
+        'Quận 11': ['Phường 1','Phường 2','Phường 3','Phường 4','Phường 5','Phường 6','Phường 7','Phường 8','Phường 9','Phường 10','Phường 11','Phường 12','Phường 13','Phường 14'],
+        'Quận Bình Thạnh': ['Phường 1','Phường 2','Phường 3','Phường 5','Phường 7','Phường 11','Phường 12','Phường 14','Phường 15','Phường 17','Phường 19','Phường 21','Phường 22','Phường 24','Phường 25','Phường 26'],
+        'Quận Gò Vấp': ['Phường 1','Phường 3','Phường 4','Phường 5','Phường 6','Phường 7','Phường 8','Phường 9','Phường 10','Phường 11','Phường 12','Phường 13','Phường 14','Phường 15','Phường 16','Phường 17'],
+        'Quận Phú Nhuận': ['Phường 1','Phường 2','Phường 3','Phường 4','Phường 5','Phường 7','Phường 8','Phường 9','Phường 10','Phường 11','Phường 12','Phường 13','Phường 14','Phường 15','Phường 17'],
+        'Quận Tân Bình': ['Phường 1','Phường 2','Phường 3','Phường 4','Phường 5','Phường 6','Phường 7','Phường 8','Phường 9','Phường 10','Phường 11','Phường 12','Phường 13','Phường 14','Phường 15'],
+        'Quận Tân Phú': ['Phường Tân Sơn Nhì','Phường Tây Thạnh','Phường Sơn Kỳ','Phường Tân Quý','Phường Tân Thành','Phường Phú Thạnh','Phường Phú Trung','Phường Hòa Thạnh','Phường Hiệp Tân','Phường Tân Thới Hòa'],
+        'Quận Bình Tân': ['Phường An Lạc','Phường An Lạc A','Phường Tân Tạo','Phường Tân Tạo A','Phường Bình Trị Đông','Phường Bình Trị Đông A','Phường Bình Trị Đông B'],
+        'Thành phố Thủ Đức': ['Phường Linh Chiểu','Phường Linh Đông','Phường Linh Tây','Phường Linh Trung','Phường Trường Thọ','Phường Hiệp Bình Chánh','Phường Hiệp Bình Phước','Phường Bình Thọ'],
+        'Huyện Bình Chánh': ['Thị trấn Tân Túc','Xã Bình Hưng','Xã Phong Phú','Xã Vĩnh Lộc A','Xã Vĩnh Lộc B','Xã Phạm Văn Hai','Xã Quy Đức','Xã Đa Phước','Xã Tân Kiên','Xã Tân Nhựt','Xã Hưng Long'],
+        'Huyện Hóc Môn': ['Thị trấn Hóc Môn','Xã Bà Điểm','Xã Nhị Bình','Xã Tân Thới Nhì','Xã Xuân Thới Đông','Xã Xuân Thới Sơn','Xã Tân Hiệp','Xã Trung Chánh','Xã Thới Tam Thôn','Xã Đông Thạnh','Xã Tân Xuân'],
+        'Huyện Nhà Bè': ['Xã Phú Xuân','Xã Nhơn Đức','Xã Phước Lộc','Xã Phước Kiển','Xã Long Thới','Xã Hiệp Phước'],
+        'Huyện Cần Giờ': ['Thị trấn Cần Thạnh','Xã Bình Khánh','Xã Tam Thôn Hiệp','Xã An Thới Đông','Xã Lý Nhơn','Xã Thạnh An'],
+        'Huyện Củ Chi': ['Thị trấn Củ Chi','Xã Phú Hòa Đông','Xã Tân Thạnh Tây','Xã Tân Thạnh Đông','Xã Trung Lập Hạ','Xã Trung Lập Thượng','Xã Tân An Hội','Xã Tân Phú Trung','Xã Phước Vĩnh An'],
+
+        // Hà Nội
+        'Quận Ba Đình': ['Phường Phúc Xá','Phường Trúc Bạch','Phường Vĩnh Phúc','Phường Liễu Giai','Phường Cống Vị','Phường Ngọc Khánh','Phường Kim Mã','Phường Giảng Võ','Phường Thành Công','Phường Ngọc Hà','Phường Điện Biên','Phường Quán Thánh'],
+        'Quận Hoàn Kiếm': ['Phường Phúc Tân','Phường Đồng Xuân','Phường Hàng Mã','Phường Hàng Buồm','Phường Hàng Đào','Phường Hàng Bạc','Phường Hàng Gai','Phường Chương Dương','Phường Hàng Trống','Phường Cửa Đông','Phường Cửa Nam','Phường Tràng Tiền','Phường Hàng Bông','Phường Hàng Bài'],
+        'Quận Đống Đa': ['Phường Cát Linh','Phường Văn Miếu','Phường Quốc Tử Giám','Phường Hàng Bột','Phường Nam Đồng','Phường Trung Phụng','Phường Khâm Thiên','Phường Trung Tự','Phường Phương Mai','Phường Phương Liên','Phường Thịnh Quang','Phường Kim Liên','Phường Láng Thượng','Phường Láng Hạ','Phường Ngã Tư Sở'],
+        'Quận Hai Bà Trưng': ['Phường Bạch Đằng','Phường Nguyễn Du','Phường Lê Đại Hành','Phường Phạm Đình Hổ','Phường Đồng Nhân','Phường Thanh Nhàn','Phường Quỳnh Lôi','Phường Quỳnh Mai','Phường Bạch Mai','Phường Vĩnh Tuy','Phường Minh Khai','Phường Trương Định'],
+        'Quận Cầu Giấy': ['Phường Dịch Vọng','Phường Dịch Vọng Hậu','Phường Nghĩa Tân','Phường Nghĩa Đô','Phường Quan Hoa','Phường Yên Hòa','Phường Trung Hòa'],
+        'Quận Thanh Xuân': ['Phường Nhân Chính','Phường Thượng Đình','Phường Khương Trung','Phường Khương Mai','Phường Khương Đình','Phường Hạ Đình','Phường Thanh Xuân Bắc','Phường Thanh Xuân Nam','Phường Phương Liệt'],
+        'Quận Tây Hồ': ['Phường Phú Thượng','Phường Nhật Tân','Phường Quảng An','Phường Xuân La','Phường Tứ Liên','Phường Yên Phụ','Phường Bưởi','Phường Thụy Khuê'],
+        'Quận Long Biên': ['Phường Bồ Đề','Phường Ngọc Lâm','Phường Gia Thụy','Phường Việt Hưng','Phường Thạch Bàn','Phường Phúc Đồng','Phường Phúc Lợi','Phường Sài Đồng','Phường Long Biên','Phường Cự Khối'],
+        'Quận Hoàng Mai': ['Phường Thịnh Liệt','Phường Hoàng Liệt','Phường Đại Kim','Phường Định Công','Phường Lĩnh Nam','Phường Mai Động','Phường Tân Mai','Phường Giáp Bát','Phường Vĩnh Hưng','Phường Yên Sở'],
+        'Quận Hà Đông': ['Phường Mỗ Lao','Phường Yết Kiêu','Phường Quang Trung','Phường Nguyễn Trãi','Phường Phúc La','Phường Hà Cầu','Phường Kiến Hưng','Phường La Khê','Phường Dương Nội','Phường Phú La','Phường Phú Lương'],
+
+        // Đà Nẵng
+        'Quận Hải Châu': ['Phường Thạch Thang','Phường Hải Châu I','Phường Hải Châu II','Phường Phước Ninh','Phường Hòa Thuận Đông','Phường Hòa Thuận Tây','Phường Thanh Bình','Phường Thuận Phước','Phường Hòa Cường Bắc','Phường Hòa Cường Nam'],
+        'Quận Thanh Khê': ['Phường Xuân Hà','Phường Thanh Khê Đông','Phường Thanh Khê Tây','Phường Thạc Gián','Phường Chính Gián','Phường Tam Thuận','Phường Tân Chính','Phường Vĩnh Trung','Phường An Khê','Phường Hòa Khê'],
+        'Quận Sơn Trà': ['Phường An Hải Bắc','Phường An Hải Tây','Phường An Hải Đông','Phường Phước Mỹ','Phường Thọ Quang','Phường Mân Thái','Phường Nại Hiên Đông'],
+        'Quận Ngũ Hành Sơn': ['Phường Mỹ An','Phường Khuê Mỹ','Phường Hòa Quý','Phường Hòa Hải'],
+        'Quận Liên Chiểu': ['Phường Hòa Hiệp Bắc','Phường Hòa Hiệp Nam','Phường Hòa Khánh Bắc','Phường Hòa Khánh Nam','Phường Hòa Minh'],
+        'Quận Cẩm Lệ': ['Phường Hòa Thọ Đông','Phường Hòa Thọ Tây','Phường Hòa An','Phường Hòa Phát','Phường Khuê Trung','Phường Hòa Xuân'],
+
+        // Hải Phòng
+        'Quận Hồng Bàng': ['Phường Quán Toan','Phường Hùng Vương','Phường Quang Trung','Phường Phan Bội Châu','Phường Hoàng Văn Thụ'],
+        'Quận Ngô Quyền': ['Phường Lê Lợi','Phường Lạch Tray','Phường Cầu Đất','Phường Gia Viên','Phường Máy Tơ','Phường Đông Khê','Phường Đằng Giang'],
+        'Quận Lê Chân': ['Phường An Biên','Phường An Dương','Phường Cát Dài','Phường Dư Hàng','Phường Dư Hàng Kênh','Phường Hồ Nam','Phường Trại Cau','Phường Niệm Nghĩa'],
+
+        // Cần Thơ
+        'Quận Ninh Kiều': ['Phường Tân An','Phường An Cư','Phường An Hòa','Phường Hưng Lợi','Phường Xuân Khánh','Phường An Khánh','Phường An Bình','Phường Thới Bình','Phường Cái Khế'],
+        'Quận Cái Răng': ['Phường Lê Bình','Phường Hưng Phú','Phường Phú Thứ','Phường Tân Phú','Phường Ba Láng'],
+        'Quận Bình Thủy': ['Phường Bình Thủy','Phường Trà Nóc','Phường Trà An','Phường An Thới','Phường Long Hòa','Phường Long Tuyền'],
+        'Quận Ô Môn': ['Phường Châu Văn Liêm','Phường Thới Long','Phường Long Hưng','Phường Phước Thới','Phường Trường Lạc'],
+        'Quận Thốt Nốt': ['Phường Thuận An','Phường Thốt Nốt','Phường Tân Lộc','Phường Trung Nhứt','Phường Trung Kiên','Phường Thuận Hưng'],
+
+        // Một số địa bàn tỉnh
+        'Thành phố Biên Hòa': ['Phường Tân Phong','Phường Tân Tiến','Phường Tân Mai','Phường Thống Nhất','Phường Tam Hiệp','Phường Hòa Bình','Phường Hòa An','Phường Trảng Dài','Phường Tân Hòa','Phường Bửu Long','Phường Bửu Hòa','Phường Hiệp Hòa','Phường Tân Biên','Phường Long Bình']
+      };
+
+      function populateDistricts(provinceName) {
+        districtListEl.innerHTML = '';
+        currentDistricts = [];
+        const list = districtsByProvince[provinceName] || [];
+        if (list.length === 0) {
+          // Gợi ý chung nếu chưa có dữ liệu cho tỉnh
+          ['Quận Trung Tâm','Quận Đông','Quận Tây','Huyện Bắc','Huyện Nam'].forEach(v => {
+            const opt = document.createElement('option');
+            opt.value = v;
+            districtListEl.appendChild(opt);
+            currentDistricts.push(v);
+          });
+        } else {
+          list.forEach(v => {
+            const opt = document.createElement('option');
+            opt.value = v;
+            districtListEl.appendChild(opt);
+            currentDistricts.push(v);
+          });
+        }
+      }
+
+      function populateCommunesByDistrict(districtName) {
+        communeListEl.innerHTML = '';
+        currentCommunes = [];
+        const list = communesByDistrict[districtName] || [];
+        if (list.length === 0) {
+          // Gợi ý chung nếu chưa có dữ liệu cho quận/huyện
+          ['Phường 1','Phường 2','Phường 3','Xã Tân Phú','Xã Tân Hiệp','Xã Tân Lợi'].forEach(v => {
+            const opt = document.createElement('option');
+            opt.value = v;
+            communeListEl.appendChild(opt);
+            currentCommunes.push(v);
+          });
+        } else {
+          list.forEach(v => {
+            const opt = document.createElement('option');
+            opt.value = v;
+            communeListEl.appendChild(opt);
+            currentCommunes.push(v);
+          });
+        }
+      }
+
+      function showPhoneError(show) {
+        phoneError.style.display = show ? 'block' : 'none';
+        phoneInput.classList.toggle('invalid', !!show);
+      }
+
+      function showError(el, errorEl, show) {
+        errorEl.style.display = show ? 'block' : 'none';
+        el.classList.toggle('invalid', !!show);
+      }
+
+      phoneInput.addEventListener('input', function() {
+        // Chỉ cho phép nhập số, cắt các ký tự khác
+        let v = phoneInput.value.replace(/\D+/g, '');
+        // Giới hạn 10 ký tự
+        if (v.length > 10) v = v.slice(0,10);
+        phoneInput.value = v;
+        showPhoneError(v.length > 0 && !phoneRegex.test(v));
+      });
+
+      houseNumber.addEventListener('input', function(){
+        const v = houseNumber.value.trim();
+        showError(houseNumber, houseError, v.length === 0);
+      });
+      commune.addEventListener('input', function(){
+        const v = commune.value.trim();
+        const valid = currentCommunes.includes(v) && v.length >= 2;
+        showError(commune, communeError, !valid);
+      });
+      province.addEventListener('input', function(){
+        const v = province.value.trim();
+        const valid = provinceList.includes(v);
+        showError(province, provinceError, !valid);
+        // Khi đổi tỉnh: cập nhật Quận/Huyện và làm sạch các ô liên quan
+        populateDistricts(v);
+        district.value = '';
+        commune.value = '';
+        communeListEl.innerHTML = '';
+      });
+
+      const allowUnknownWhenNoDataset = true;
+      district.addEventListener('input', function(){
+        const v = district.value.trim();
+        const listExists = currentDistricts && currentDistricts.length > 0;
+        const valid = listExists ? currentDistricts.includes(v) : (allowUnknownWhenNoDataset ? v.length >= 2 : false);
+        showError(district, districtError, !valid);
+        // Khi chọn quận, cập nhật xã/phường
+        populateCommunesByDistrict(v);
+        commune.value = '';
+      });
+
+      openMapBtn.addEventListener('click', function(){
+        const addr = `${houseNumber.value.trim()}, ${commune.value.trim()}, ${district.value.trim()}, ${province.value.trim()}`;
+        const validProvince = provinceList.includes(province.value.trim());
+        const listDistrictExists = currentDistricts && currentDistricts.length > 0;
+        const validDistrict = listDistrictExists ? currentDistricts.includes(district.value.trim()) : (allowUnknownWhenNoDataset ? district.value.trim().length >= 2 : false);
+        const listCommuneExists = currentCommunes && currentCommunes.length > 0;
+        const validCommune = listCommuneExists ? currentCommunes.includes(commune.value.trim()) : (allowUnknownWhenNoDataset ? commune.value.trim().length >= 2 : false);
+        if (!houseNumber.value.trim() || !validCommune || !validDistrict || !validProvince) {
+          showError(houseNumber, houseError, houseNumber.value.trim().length === 0);
+          showError(district, districtError, !validDistrict);
+          showError(commune, communeError, !validCommune);
+          showError(province, provinceError, !validProvince);
+          alert('Vui lòng nhập đầy đủ địa chỉ hợp lệ trước khi mở Google Maps.');
+          return;
+        }
+        const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
+        window.open(url, '_blank');
+      });
+
+      form.addEventListener('submit', function(e) {
+        const v = (phoneInput.value || '').trim();
+        const validHouse = houseNumber.value.trim().length > 0;
+        const validProvince = provinceList.includes(province.value.trim());
+        const listDistrictExists = currentDistricts && currentDistricts.length > 0;
+        const validDistrict = listDistrictExists ? currentDistricts.includes(district.value.trim()) : (allowUnknownWhenNoDataset ? district.value.trim().length >= 2 : false);
+        const listCommuneExists = currentCommunes && currentCommunes.length > 0;
+        const validCommune = listCommuneExists ? currentCommunes.includes(commune.value.trim()) : (allowUnknownWhenNoDataset ? commune.value.trim().length >= 2 : false);
+        if (!phoneRegex.test(v) || !validHouse || !validDistrict || !validCommune || !validProvince) {
+          e.preventDefault();
+          showPhoneError(!phoneRegex.test(v));
+          showError(houseNumber, houseError, !validHouse);
+          showError(district, districtError, !validDistrict);
+          showError(commune, communeError, !validCommune);
+          showError(province, provinceError, !validProvince);
+          if (!validHouse) houseNumber.focus();
+          else if (!validDistrict) district.focus();
+          else if (!validCommune) commune.focus();
+          else if (!validProvince) province.focus();
+          return;
+        }
+        e.preventDefault();
+        const fullAddr = `${houseNumber.value.trim()}, ${commune.value.trim()}, ${district.value.trim()}, ${province.value.trim()}`;
+        const customerName = (document.getElementById('name').value || '').trim();
+        const customerPhone = (phoneInput.value || '').trim();
+
+        // Gửi thông báo qua email (mở mail client)
+        const subject = encodeURIComponent('Có đơn đặt hàng mới');
+        const body = encodeURIComponent(
+          `Khách hàng: ${customerName}\n` +
+          `Số điện thoại: ${customerPhone}\n` +
+          `Địa chỉ: ${fullAddr}\n` +
+          `Thời gian: ${new Date().toLocaleString('vi-VN')}`
+        );
+        const mailtoUrl = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+        window.open(mailtoUrl, '_blank');
+
+        alert(`Đặt hàng thành công!\nĐịa chỉ: ${fullAddr}\nCảm ơn bạn đã mua hàng.`);
+        window.location.href = 'noithatdogonamtran.html';
+      });
+    })();
+  </script>
+</body>
+</html>

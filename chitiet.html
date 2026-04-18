@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi tiết sản phẩm</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f8f8f8; color:#333; }
+    .header { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#333; }
+    .brand img { width:36px; height:36px; border-radius:50%; }
+    .brand h1 { font-size:18px; margin:0; }
+    .cart-button { position: relative; display:flex; align-items:center; justify-content:center; width:40px; height:40px; background:linear-gradient(135deg, #c62828 0%, #d32f2f 60%, #d4af37 100%); border-radius:50%; box-shadow:0 2px 8px rgba(198,40,40,0.2); text-decoration:none; }
+    .cart-button img { width:22px; height:22px; filter:brightness(0) invert(1); }
+    .cart-count { position:absolute; top:-5px; right:-5px; background:#e53935; color:#fff; width:18px; height:18px; border-radius:50%; font-size:12px; display:flex; align-items:center; justify-content:center; }
+    .container { max-width:1100px; margin:18px auto; padding:0 12px; }
+    .product-detail { display:grid; grid-template-columns: 1.2fr 1fr; gap:18px; background:#fff; border:1px solid #eee; border-radius:10px; box-shadow:0 2px 12px rgba(0,0,0,0.06); padding:16px; }
+    .gallery { position: relative; height: 360px; border-radius:8px; overflow:hidden; }
+    .gallery img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity 0.5s ease; }
+    .gallery img.active { opacity:1; }
+    .gallery .nav { position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(0,0,0,0.4); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:2; }
+    .gallery .nav.prev { left:10px; }
+    .gallery .nav.next { right:10px; }
+    .product-info h2 { margin:0 0 10px; font-size:22px; }
+    .price { font-weight:700; color:#c62828; margin:6px 0; }
+    .meta { color:#666; margin:6px 0; }
+    .actions { display:flex; gap:10px; margin-top:14px; }
+    .btn { padding:10px 14px; border:none; border-radius:6px; cursor:pointer; font-weight:600; }
+    .btn-primary { background:linear-gradient(135deg, #c62828 0%, #d32f2f 60%, #d4af37 100%); color:#fff; }
+    .btn-secondary { background:#f1f1f1; color:#333; }
+
+    /* Chat liên hệ */
+    .chat-widget { position:fixed; right:18px; bottom:18px; z-index:10000; }
+    .chat-button { background:linear-gradient(135deg, #c62828 0%, #d32f2f 60%, #d4af37 100%); color:#fff; border:none; border-radius:20px; padding:10px 14px; box-shadow:0 4px 12px rgba(0,0,0,0.2); cursor:pointer; }
+    .chat-panel { width:280px; max-height:380px; background:#fff; border:1px solid #eee; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.18); display:none; flex-direction:column; overflow:hidden; }
+    .chat-header { background:linear-gradient(135deg, #c62828 0%, #d32f2f 60%, #d4af37 100%); color:#fff; padding:8px 12px; font-weight:600; display:flex; align-items:center; justify-content:space-between; }
+    .chat-body { padding:10px; display:flex; flex-direction:column; gap:8px; }
+    .chat-log { max-height:180px; overflow:auto; border:1px solid #eee; border-radius:8px; padding:6px; }
+    .chat-inputs { display:flex; flex-direction:column; gap:8px; }
+    .chat-inputs input, .chat-inputs textarea { padding:8px; border:1px solid #ddd; border-radius:6px; }
+    .chat-actions { display:flex; justify-content:flex-end; padding:8px 10px; border-top:1px solid #eee; }
+    .chat-actions button { background:#8b5c2a; color:#fff; border:none; border-radius:6px; padding:8px 12px; cursor:pointer; }
+    .suggestions { max-width:1100px; margin:18px auto; padding:0 12px; }
+    .suggestions h3 { margin:0 0 10px; font-size:20px; }
+    .suggestion-list { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:14px; }
+    .suggestion-item { background:#fff; border:1px solid #eee; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.06); overflow:hidden; }
+    .suggestion-item img { width:100%; height:160px; object-fit:cover; }
+    .suggestion-item .info { padding:10px; }
+    .suggestion-item .info h4 { margin:0 0 6px; font-size:16px; }
+    .suggestion-item .info p { margin:0; color:#666; font-size:14px; }
+    .suggestion-item a.button { display:inline-block; margin-top:8px; padding:8px 10px; background:#8b5c2a; color:#fff; border-radius:6px; text-decoration:none; font-weight:600; }
+    
+    /* Mô tả sản phẩm */
+    .product-description { max-width:1100px; margin:18px auto; padding:12px; background:#fff; border:1px solid #eee; border-radius:10px; box-shadow:0 2px 12px rgba(0,0,0,0.06); }
+    .product-description h3 { margin:0 0 10px; font-size:20px; }
+    .product-description p { margin:0; color:#555; line-height:1.6; }
+
+    /* Đánh giá & Nhận xét */
+    .rating-section { max-width:1100px; margin:18px auto; padding:12px; background:#fff; border:1px solid #eee; border-radius:10px; box-shadow:0 2px 12px rgba(0,0,0,0.06); }
+    .rating-section h3 { margin:0 0 10px; font-size:20px; }
+    .rating-summary { color:#333; margin-bottom:8px; }
+    .stars { display:flex; gap:6px; align-items:center; margin-bottom:10px; }
+    .star { font-size:22px; color:#ccc; cursor:pointer; user-select:none; }
+    .star.active, .star.selected { color:#FFD700; }
+    .rating-hint { color:#666; font-size:13px; }
+    .reviews h4 { margin:12px 0 6px; font-size:18px; }
+    .review-item { border-top:1px solid #eee; padding:10px 0; }
+    .review-item .meta { color:#888; font-size:12px; margin-bottom:4px; }
+    .review-form { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+    .review-form input, .review-form textarea { padding:8px; border:1px solid #ddd; border-radius:6px; }
+    .review-form button { align-self:flex-start; padding:8px 12px; background:linear-gradient(135deg, #c62828 0%, #d32f2f 60%, #d4af37 100%); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="noithatdogonamtran.html" class="brand">
+      <img src="images/logo.jpg" alt="Logo" />
+      <h1>Nội Thất Gỗ Nam Trần</h1>
+    </a>
+    <a href="giohang.html" class="cart-button">
+      <img src="images/cart.svg" alt="Giỏ hàng" />
+      <span class="cart-count">0</span>
+    </a>
+  </header>
+
+  <div class="container">
+    <div class="product-detail">
+      <div class="gallery" id="pd-gallery">
+        <div class="nav prev" id="gal-prev">‹</div>
+        <div class="nav next" id="gal-next">›</div>
+      </div>
+      <div class="product-info">
+        <h2 id="pd-name">Tên sản phẩm</h2>
+        <div class="price" id="pd-price">Giá: 0 VND</div>
+        <div class="meta">Danh mục: <span id="pd-category">N/A</span></div>
+        <div class="actions">
+          <button class="btn btn-primary" id="pd-add">Thêm vào giỏ</button>
+          <button class="btn btn-secondary" id="pd-back" onclick="history.back()">Quay lại</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-description">
+    <h3>Mô tả sản phẩm</h3>
+    <p id="pd-desc">Đang tải mô tả...</p>
+  </div>
+
+  <div class="rating-section">
+    <h3>Đánh giá & Nhận xét</h3>
+    <div id="rating-summary" class="rating-summary">Chưa có đánh giá</div>
+    <div id="rating-stars" class="stars" aria-label="Chọn số sao">
+      <span class="star" data-value="1">★</span>
+      <span class="star" data-value="2">★</span>
+      <span class="star" data-value="3">★</span>
+      <span class="star" data-value="4">★</span>
+      <span class="star" data-value="5">★</span>
+    </div>
+    <div id="rating-hint" class="rating-hint">Chọn số sao để đánh giá.</div>
+    <div class="reviews">
+      <h4>Nhận xét</h4>
+      <div id="review-list"></div>
+      <div class="review-form">
+        <input type="text" id="review-name" placeholder="Tên của bạn" />
+        <textarea id="review-message" rows="3" placeholder="Nhận xét của bạn"></textarea>
+        <button id="review-submit">Gửi nhận xét</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="suggestions">
+    <h3>Gợi ý thêm</h3>
+    <div class="suggestion-list" id="suggestion-list"></div>
+  </div>
+
+    
+  <audio id="bg-music" preload="metadata" style="display:none"></audio>
+
+    
+  <div class="chat-widget" id="chat-widget">
+    <button class="chat-button" id="chat-toggle">Chat liên hệ</button>
+    <div class="chat-panel" id="chat-panel">
+      <div class="chat-header">
+        Hỗ trợ khách hàng
+        <button id="chat-close" style="background:none;border:none;color:#fff;cursor:pointer">✕</button>
+      </div>
+      <div class="chat-body">
+        <div class="chat-log" id="chat-log"></div>
+        <div class="chat-inputs">
+          <input type="text" id="chat-name" placeholder="Tên của bạn">
+          <input type="text" id="chat-phone" placeholder="Số điện thoại">
+          <textarea id="chat-message" rows="3" placeholder="Tin nhắn"></textarea>
+        </div>
+      </div>
+      <div class="chat-actions">
+        <button id="chat-send">Gửi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getCart(){ try { return JSON.parse(localStorage.getItem('cart')) || []; } catch(e){ return []; } }
+    function saveCart(c){ localStorage.setItem('cart', JSON.stringify(c)); }
+    function totalQty(cart){ return cart.reduce((s,i)=> s + (i.qty||1), 0); }
+    function updateCartCountUI(){ const badge = document.querySelector('.cart-count'); if(badge) badge.textContent = totalQty(getCart()); }
+
+    updateCartCountUI();
+
+    // Tiếp tục phát nhạc dựa trên trạng thái đã lưu khi điều hướng từ trang danh sách
+    (function resumeMusic(){
+      try {
+        const stateStr = sessionStorage.getItem('music_state');
+        if (!stateStr) return;
+        let st = {};
+        try { st = JSON.parse(stateStr) || {}; } catch(e){ st = {}; }
+        if (!st.src) return;
+
+        const audio = document.getElementById('bg-music');
+        if (!audio) return;
+        audio.src = st.src;
+        audio.volume = (typeof st.volume === 'number') ? st.volume : 1;
+        try { audio.currentTime = st.currentTime || 0; } catch(e){}
+
+        function showResumeBtn(){
+          let btn = document.getElementById('resume-music');
+          if (btn) return;
+          btn = document.createElement('button');
+          btn.id = 'resume-music';
+          btn.textContent = 'Tiếp tục phát nhạc';
+          btn.className = 'btn btn-primary';
+          btn.style.position = 'fixed';
+          btn.style.right = '18px';
+          btn.style.bottom = '80px';
+          btn.style.zIndex = '10001';
+          btn.addEventListener('click', () => { audio.play(); btn.remove(); });
+          document.body.appendChild(btn);
+        }
+
+        if (st.isPlaying) {
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            p.catch(() => { showResumeBtn(); });
+          }
+        }
+      } catch(e){ /* ignore */ }
+    })();
+
+    // Lưu trạng thái nhạc khi rời trang chi tiết (quay lại hoặc đóng tab)
+    (function persistMusicOnLeave(){
+      try {
+        const audio = document.getElementById('bg-music');
+        if (!audio) return;
+        function saveMusicState(){
+          try {
+            const state = {
+              src: audio.currentSrc || audio.src || '',
+              currentTime: audio.currentTime || 0,
+              volume: audio.volume || 1,
+              isPlaying: audio.paused === false
+            };
+            sessionStorage.setItem('music_state', JSON.stringify(state));
+          } catch(e){}
+        }
+        window.addEventListener('beforeunload', saveMusicState);
+        const backBtn = document.getElementById('pd-back');
+        if (backBtn) backBtn.addEventListener('click', saveMusicState, { capture: true });
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveMusicState(); });
+      } catch(e){ /* ignore */ }
+    })();
+
+    // Lấy id từ URL và đọc sản phẩm từ localStorage
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      let catalog = [];
+      try { catalog = JSON.parse(localStorage.getItem('catalog')) || []; } catch(e){ catalog = []; }
+      const p = catalog.find(x => x.id === id);
+      if (!p) {
+        document.getElementById('pd-name').textContent = 'Không tìm thấy sản phẩm';
+        document.getElementById('pd-price').textContent = '';
+        document.getElementById('pd-category').textContent = '';
+        document.getElementById('pd-image').style.display = 'none';
+        return;
+      }
+      document.getElementById('pd-name').textContent = p.name;
+      document.getElementById('pd-price').textContent = 'Giá: ' + (p.price||0).toLocaleString('vi-VN') + ' VND';
+      document.getElementById('pd-category').textContent = p.category || '';
+      const gal = document.getElementById('pd-gallery');
+      const imgsByCat = {
+        'ban-ghe': ['images/19.9tr-bo-ban-ghe-go.jpg','images/ban-ghe-sofa-goc-18tr.jpg'],
+        'giuong-ngu': ['images/Giường-Gỗ-Hương-Cao-Cấp-3.jpg','images/Mau-giuong-go-xoan-dao-dep-11.png'],
+        'tu-quan-ao': ['images/Tủ Quần Áo Gỗ 4 Cánh 0.1.jpeg','images/Tủ Quần Áo Gỗ 4 Cánh 0.1.jpeg'],
+        'tu-bep': ['images/Tu-Bep-go-Xoan-Dao-2-min.jpg','images/tu-bep-go-xoan-dao-goc-chu-l--tb2007-1659517723-377e6a copy.png'],
+        'ke-tivi': ['images/ke-ti-vi-hien-dai_12.jpg','images/ke-ti-vi-hien-dai_12.jpg'],
+        'ban-gaming': ['images/Bàn Gaming Chuyên Chiến Game.jpeg','images/Bàn Máy Tính Chơi Game 0.2.jpeg']
+      };
+      const arr = [p.image].concat((imgsByCat[p.category]||[])).filter((v,i,a)=>v && a.indexOf(v)===i);
+      arr.forEach((src, i) => {
+        const im = document.createElement('img');
+        im.src = src;
+        im.alt = p.name + ' ' + (i+1);
+        if (i===0) im.classList.add('active');
+        gal.appendChild(im);
+      });
+      let idx = 0;
+      function show(k){
+        const elms = gal.querySelectorAll('img');
+        if (!elms.length) return;
+        elms.forEach((im,i)=>im.classList.toggle('active', i===k));
+      }
+      const prev = document.getElementById('gal-prev');
+      const next = document.getElementById('gal-next');
+      prev.addEventListener('click', ()=>{ idx = (idx - 1 + arr.length) % arr.length; show(idx); });
+      next.addEventListener('click', ()=>{ idx = (idx + 1) % arr.length; show(idx); });
+
+      // Thêm mô tả theo id/category
+      const descById = {
+        // ví dụ: 'giường-gỗ-xoan-đào-mẫu-11': 'Giường gỗ xoan đào mẫu 11 với thiết kế hiện đại...'
+      };
+      const descByCategory = {
+        'ban-ghe': 'Bàn ghế gỗ được gia công kỹ lưỡng, bề mặt phủ sơn PU bền đẹp, phù hợp phòng khách và phòng ăn.',
+        'giuong-ngu': 'Giường gỗ tự nhiên chắc chắn, thiết kế tối ưu cho giấc ngủ, an toàn và thân thiện môi trường.',
+        'tu-quan-ao': 'Tủ quần áo gỗ nhiều ngăn, tối ưu không gian, bản lề và ray kéo êm ái.',
+        'tu-bep': 'Tủ bếp gỗ thiết kế theo nhu cầu, tối ưu công năng, bề mặt chống ẩm và dễ vệ sinh.',
+        'ke-tivi': 'Kệ tivi gỗ phong cách tối giản, khoang chứa tiện dụng cho thiết bị giải trí.',
+        'ban-gaming': 'Bàn gaming thiết kế công thái học, bề mặt rộng rãi, phù hợp set-up máy tính.'
+      };
+      const defaultDesc = 'Sản phẩm đạt tiêu chuẩn xưởng mộc Nam Trần, bảo hành 12 tháng, hỗ trợ lắp đặt tận nơi.';
+      const desc = descById[p.id] || descByCategory[p.category] || defaultDesc;
+      const descEl = document.getElementById('pd-desc');
+      if (descEl) descEl.textContent = desc;
+
+      // Đánh giá & Nhận xét
+      function getStorage(key){ try { return JSON.parse(localStorage.getItem(key)) || {}; } catch(e){ return {}; } }
+      function setStorage(key, obj){ try { localStorage.setItem(key, JSON.stringify(obj)); } catch(e){} }
+      const ratingsKey = 'ratings';
+      const reviewsKey = 'reviews';
+      let ratings = getStorage(ratingsKey);
+      let reviews = getStorage(reviewsKey);
+      const starsEl = document.getElementById('rating-stars');
+      const summaryEl = document.getElementById('rating-summary');
+      const hintEl = document.getElementById('rating-hint');
+      const reviewListEl = document.getElementById('review-list');
+      const reviewNameEl = document.getElementById('review-name');
+      const reviewMsgEl = document.getElementById('review-message');
+      const reviewSubmitEl = document.getElementById('review-submit');
+      let selected = 0;
+
+      function renderSummary(){
+        const arr = Array.isArray(ratings[p.id]) ? ratings[p.id] : [];
+        if (!arr.length){ summaryEl.textContent = 'Chưa có đánh giá'; return; }
+        const avg = arr.reduce((s,n)=>s+n,0) / arr.length;
+        summaryEl.textContent = `Đánh giá: ${avg.toFixed(1)}/5 (${arr.length} lượt)`;
+        // tô sao theo trung bình làm tròn
+        const rounded = Math.round(avg);
+        starsEl.querySelectorAll('.star').forEach(st => st.classList.toggle('active', parseInt(st.dataset.value,10) <= rounded));
+      }
+      function renderReviews(){
+        const list = Array.isArray(reviews[p.id]) ? reviews[p.id] : [];
+        if (!list.length){ reviewListEl.innerHTML = '<div class="review-item">Chưa có nhận xét.</div>'; return; }
+        reviewListEl.innerHTML = list.slice(-10).reverse().map(r => {
+          const date = new Date(r.ts||Date.now());
+          const timeStr = date.toLocaleString('vi-VN');
+          const stars = (r.rating||0) ? '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) : '';
+          return `<div class="review-item"><div class="meta"><strong>${r.name||'Khách'}</strong> • ${timeStr} ${stars? ' • ' + stars : ''}</div><div>${r.message||''}</div></div>`;
+        }).join('');
+      }
+      renderSummary();
+      renderReviews();
+
+      if (starsEl){
+        starsEl.querySelectorAll('.star').forEach(st => {
+          st.addEventListener('mouseenter', () => {
+            const val = parseInt(st.dataset.value,10);
+            hintEl.textContent = `Bạn chọn ${val} sao`;
+            starsEl.querySelectorAll('.star').forEach(s => s.classList.toggle('selected', parseInt(s.dataset.value,10) <= val));
+          });
+          st.addEventListener('mouseleave', () => {
+            hintEl.textContent = selected ? `Bạn đã chọn ${selected} sao` : 'Chọn số sao để đánh giá.';
+            starsEl.querySelectorAll('.star').forEach(s => s.classList.toggle('selected', selected && parseInt(s.dataset.value,10) <= selected));
+          });
+          st.addEventListener('click', () => {
+            selected = parseInt(st.dataset.value,10);
+            ratings[p.id] = Array.isArray(ratings[p.id]) ? ratings[p.id] : [];
+            ratings[p.id].push(selected);
+            setStorage(ratingsKey, ratings);
+            hintEl.textContent = `Cảm ơn! Bạn đã đánh giá ${selected} sao`;
+            renderSummary();
+          });
+        });
+      }
+
+      if (reviewSubmitEl){
+        reviewSubmitEl.addEventListener('click', () => {
+          const name = (reviewNameEl.value||'').trim() || 'Khách';
+          const msg = (reviewMsgEl.value||'').trim();
+          if (!msg){ hintEl.textContent = 'Vui lòng nhập nội dung nhận xét.'; return; }
+          reviews[p.id] = Array.isArray(reviews[p.id]) ? reviews[p.id] : [];
+          reviews[p.id].push({ name, message: msg, rating: selected||0, ts: Date.now() });
+          setStorage(reviewsKey, reviews);
+          reviewMsgEl.value = '';
+          renderReviews();
+        });
+      }
+      // Render gợi ý thêm
+      (function renderSuggestions(){
+        const listEl = document.getElementById('suggestion-list');
+        if (!listEl || !Array.isArray(catalog) || catalog.length === 0) return;
+        let items = catalog.filter(x => x.id !== p.id && x.category === p.category);
+        if (items.length < 4) {
+          const extra = catalog.filter(x => x.id !== p.id && x.category !== p.category).slice(0, 4 - items.length);
+          items = items.concat(extra);
+        }
+        items = items.slice(0, 4);
+        listEl.innerHTML = items.map(x => `
+          <div class="suggestion-item">
+            <img src="${x.image}" alt="${x.name}">
+            <div class="info">
+              <h4>${x.name}</h4>
+              <p>Giá: ${(x.price||0).toLocaleString('vi-VN')} VND</p>
+              <a href="chitiet.html?id=${x.id}" class="button">Xem chi tiết</a>
+            </div>
+          </div>
+        `).join('');
+      })();
+
+      document.getElementById('pd-add').addEventListener('click', () => {
+        const cart = getCart();
+        const ex = cart.find(i => i.id === p.id);
+        if (ex) ex.qty = (ex.qty||1) + 1; else cart.push({ id:p.id, name:p.name, price:p.price||0, image:p.image||'', qty:1 });
+        saveCart(cart);
+        updateCartCountUI();
+        const btn = document.querySelector('.cart-button');
+        if (btn) { btn.classList.add('bump'); setTimeout(()=>btn.classList.remove('bump'), 300); }
+      });
+    })();
+
+    // Chat widget logic
+    (function(){
+      const toggle = document.getElementById('chat-toggle');
+      const panel = document.getElementById('chat-panel');
+      const closeBtn = document.getElementById('chat-close');
+      const sendBtn = document.getElementById('chat-send');
+      const log = document.getElementById('chat-log');
+      const nameInput = document.getElementById('chat-name');
+      const phoneInput = document.getElementById('chat-phone');
+      const msgInput = document.getElementById('chat-message');
+
+      function loadLog(){
+        try {
+          const data = JSON.parse(localStorage.getItem('chat_log')) || [];
+          log.innerHTML = data.map(x => `<div><strong>${x.name}</strong> (${x.phone}): ${x.message}</div>`).join('');
+        } catch(e){ log.innerHTML = ''; }
+      }
+      function saveLog(entry){
+        try { const data = JSON.parse(localStorage.getItem('chat_log')) || []; data.push(entry); localStorage.setItem('chat_log', JSON.stringify(data)); } catch(e){}
+      }
+      loadLog();
+      function openPanel(){ panel.style.display = 'flex'; }
+      function closePanel(){ panel.style.display = 'none'; }
+      toggle.addEventListener('click', openPanel);
+      closeBtn.addEventListener('click', closePanel);
+      sendBtn.addEventListener('click', () => {
+        const name = nameInput.value.trim() || 'Khách';
+        const phone = phoneInput.value.trim() || 'N/A';
+        const message = msgInput.value.trim();
+        if (!message) return;
+        saveLog({ name, phone, message, ts: Date.now() });
+        loadLog();
+        msgInput.value = '';
+      });
+    })();
+  </script>
+</body>
+</html>
